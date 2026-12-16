@@ -1,14 +1,81 @@
+/* ==========================================================
+   Variables de tema
+   Los valores son canales RGB ("r g b") para poder combinarlos
+   con opacidad en Tailwind. Por defecto: modo claro.
+   La clase .dark en <html> activa el modo oscuro.
+   ========================================================== */
+:root {
+    --c-bg: 244 247 251;
+    --c-card: 255 255 255;
+    --c-border: 203 213 225;
+    --c-dim: 71 85 105;
+    --c-fg: 15 23 42;
+    --c-on: 255 255 255;
+    --c-cyan: 14 116 144;
+    --c-emerald: 4 120 87;
+    --c-purple: 109 40 217;
+    --c-pink: 190 18 60;
+    --c-yellow: 161 98 7;
+    --c-violet: 109 40 217;
+    --c-blue: 29 78 216;
+    --c-green: 21 128 61;
+    --c-mint: 4 120 87;
+    --c-red: 185 28 28;
+
+    --glow: 0.18;
+    --glass-bg: rgba(255, 255, 255, 0.82);
+    --glass-border: rgba(14, 116, 144, 0.25);
+    --glass-border-hover: rgba(14, 116, 144, 0.6);
+    --glass-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.10);
+    --glass-shadow-hover: 0 0 25px rgba(14, 116, 144, 0.18);
+    --grid-line: rgba(14, 116, 144, 0.08);
+    --scanline-opacity: 0;
+    --text-glow-cyan: none;
+    --text-glow-emerald: none;
+}
+
+:root.dark {
+    --c-bg: 3 7 18;
+    --c-card: 10 15 29;
+    --c-border: 30 41 59;
+    --c-dim: 148 163 184;
+    --c-fg: 248 250 252;
+    --c-on: 0 0 0;
+    --c-cyan: 0 240 255;
+    --c-emerald: 16 185 129;
+    --c-purple: 139 92 246;
+    --c-pink: 244 63 94;
+    --c-yellow: 250 204 21;
+    --c-violet: 192 132 252;
+    --c-blue: 96 165 250;
+    --c-green: 74 222 128;
+    --c-mint: 52 211 153;
+    --c-red: 248 113 113;
+
+    --glow: 0.4;
+    --glass-bg: rgba(10, 15, 29, 0.75);
+    --glass-border: rgba(0, 240, 255, 0.2);
+    --glass-border-hover: rgba(0, 240, 255, 0.6);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    --glass-shadow-hover: 0 0 25px rgba(0, 240, 255, 0.25);
+    --grid-line: rgba(0, 240, 255, 0.05);
+    --scanline-opacity: 1;
+    --text-glow-cyan: 0 0 10px rgba(0, 240, 255, 0.7), 0 0 20px rgba(0, 240, 255, 0.5);
+    --text-glow-emerald: 0 0 10px rgba(16, 185, 129, 0.7), 0 0 20px rgba(16, 185, 129, 0.5);
+}
+
 /* Custom Cyberpunk & Scanline Effects */
 body {
-    background-color: #030712;
-    color: #f8fafc;
+    background-color: rgb(var(--c-bg));
+    color: rgb(var(--c-fg));
     font-family: 'JetBrains Mono', monospace;
     overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .scanlines {
     background: linear-gradient(
-        rgba(18, 16, 16, 0) 50%, 
+        rgba(18, 16, 16, 0) 50%,
         rgba(0, 0, 0, 0.25) 50%
     ), linear-gradient(
         90deg,
@@ -18,48 +85,56 @@ body {
     );
     background-size: 100% 4px, 6px 100%;
     pointer-events: none;
+    opacity: var(--scanline-opacity);
 }
 
 .cyber-grid {
-    background-image: 
-        linear-gradient(to right, rgba(0, 240, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+    background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: 40px 40px;
 }
 
 .glass-panel {
-    background: rgba(10, 15, 29, 0.75);
+    background: var(--glass-bg);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(0, 240, 255, 0.2);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
 }
 
 .glass-panel:hover {
-    border-color: rgba(0, 240, 255, 0.6);
-    box-shadow: 0 0 25px rgba(0, 240, 255, 0.25);
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--glass-shadow-hover);
 }
 
 .glow-text-cyan {
-    text-shadow: 0 0 10px rgba(0, 240, 255, 0.7), 0 0 20px rgba(0, 240, 255, 0.5);
+    text-shadow: var(--text-glow-cyan);
 }
 
 .glow-text-emerald {
-    text-shadow: 0 0 10px rgba(16, 185, 129, 0.7), 0 0 20px rgba(16, 185, 129, 0.5);
+    text-shadow: var(--text-glow-emerald);
 }
+
+/* Botón de cambio de tema: muestra el sol en oscuro y la luna en claro */
+.theme-toggle .icon-sun { display: none; }
+.theme-toggle .icon-moon { display: inline-block; }
+:root.dark .theme-toggle .icon-sun { display: inline-block; }
+:root.dark .theme-toggle .icon-moon { display: none; }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
     width: 8px;
 }
 ::-webkit-scrollbar-track {
-    background: #030712;
+    background: rgb(var(--c-bg));
 }
 ::-webkit-scrollbar-thumb {
-    background: #00f0ff;
+    background: rgb(var(--c-cyan));
     border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-    background: #10b981;
+    background: rgb(var(--c-emerald));
 }
 
 @keyframes pulse-slow {
@@ -68,4 +143,8 @@ body {
 }
 .animate-pulse-slow {
     animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body { transition: none; }
 }

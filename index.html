@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html lang="es" class="dark">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI & Big Data Engineer</title>
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#f4f7fb">
+    <script src="js/theme.js"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="js/tailwind-config.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/styles.css">
 </head>
-<body class="cyber-grid min-h-screen relative selection:bg-cyber-cyan selection:text-black">
+<body class="cyber-grid min-h-screen relative selection:bg-cyber-cyan selection:text-cyber-on">
 
     <!-- Scanline overlay -->
     <div class="scanlines fixed inset-0 z-50"></div>
@@ -26,6 +29,12 @@
         
         <div class="flex items-center space-x-6">
             <div class="text-cyber-cyan font-orbitron" id="system-clock">00:00:00 UTC</div>
+            <button type="button" id="theme-toggle" onclick="toggleTheme()"
+                class="theme-toggle w-8 h-8 flex items-center justify-center rounded border border-cyber-cyan/40 text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-on transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyber-cyan"
+                aria-label="Cambiar tema" title="Cambiar tema">
+                <i class="icon-sun fa-solid fa-sun" aria-hidden="true"></i>
+                <i class="icon-moon fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
         </div>
     </header>
 
@@ -42,7 +51,7 @@
             <a href="#timeline" class="hover:text-cyber-cyan transition-colors">// 05.HISTORIAL</a>
             <a href="#contact" class="hover:text-cyber-cyan transition-colors">// 06.CONTACTO</a>
         </div>
-        <a href="#contact" class="px-4 py-2 text-xs font-bold font-orbitron border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-black transition-all shadow-neon-cyan rounded">
+        <a href="#contact" class="px-4 py-2 text-xs font-bold font-orbitron border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-on transition-all shadow-neon-cyan rounded">
             INICIAR CONTACTO
         </a>
     </nav>
@@ -81,10 +90,10 @@
                 </div>
 
                 <div class="flex flex-wrap gap-4 pt-2">
-                    <a href="#projects" class="px-6 py-3 bg-cyber-cyan text-black font-orbitron font-bold text-sm rounded hover:bg-cyber-emerald transition-all shadow-neon-cyan flex items-center gap-2">
+                    <a href="#projects" class="px-6 py-3 bg-cyber-cyan text-cyber-on font-orbitron font-bold text-sm rounded hover:bg-cyber-emerald transition-all shadow-neon-cyan flex items-center gap-2">
                         <i class="fa-solid fa-code-branch"></i> MIS PROYECTOS
                     </a>
-                    <a href="#terminal" class="px-6 py-3 border border-cyber-emerald text-cyber-emerald font-orbitron font-bold text-sm rounded hover:bg-cyber-emerald hover:text-black transition-all shadow-neon-emerald flex items-center gap-2">
+                    <a href="#terminal" class="px-6 py-3 border border-cyber-emerald text-cyber-emerald font-orbitron font-bold text-sm rounded hover:bg-cyber-emerald hover:text-cyber-on transition-all shadow-neon-emerald flex items-center gap-2">
                         <i class="fa-solid fa-terminal"></i> OPEN CLI TERMINAL
                     </a>
                 </div>
@@ -112,7 +121,7 @@
                         <div class="grid grid-cols-2 gap-2 text-xs pt-4 border-t border-cyber-border text-left">
                             <div>
                                 <span class="text-cyber-dim">LOCATION:</span><br>
-                                <strong class="text-white">Madrid, ES</strong>
+                                <strong class="text-cyber-fg">Madrid, ES</strong>
                             </div>
                             <div>
                                 <span class="text-cyber-dim">ACADEMY:</span><br>
@@ -124,7 +133,7 @@
                             </div>
                             <div>
                                 <span class="text-cyber-dim">CORE:</span><br>
-                                <strong class="text-white">Python / Java</strong>
+                                <strong class="text-cyber-fg">Python / Java</strong>
                             </div>
                         </div>
                     </div>
@@ -166,7 +175,7 @@
                 <form id="terminal-form" onsubmit="handleCommand(event)" class="bg-cyber-card p-3 border-t border-cyber-border flex items-center gap-2">
                     <span class="text-cyber-cyan font-bold">samuel@portfolio:~$</span>
                     <input type="text" id="terminal-input" autocomplete="off" class="bg-transparent flex-1 focus:outline-none text-cyber-cyan font-mono text-sm" placeholder="Prueba 'ayuda', 'skills', 'proje', 'contacto'...">
-                    <button type="submit" class="px-4 py-1.5 bg-cyber-cyan/20 border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-black font-orbitron text-xs rounded transition-all">
+                    <button type="submit" class="px-4 py-1.5 bg-cyber-cyan/20 border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-on font-orbitron text-xs rounded transition-all">
                         EXEC
                     </button>
                 </form>
@@ -179,7 +188,7 @@
                     <button type="button" onclick="runCommand('proyectos')" class="px-2.5 py-1 rounded bg-cyber-card border border-cyber-border text-cyber-cyan hover:border-cyber-cyan transition-all">proyectos</button>
                     <button type="button" onclick="runCommand('educacion')" class="px-2.5 py-1 rounded bg-cyber-card border border-cyber-border text-cyber-cyan hover:border-cyber-cyan transition-all">educacion</button>
                     <button type="button" onclick="runCommand('contacto')" class="px-2.5 py-1 rounded bg-cyber-card border border-cyber-border text-cyber-cyan hover:border-cyber-cyan transition-all">contacto</button>
-                    <button type="button" onclick="runCommand('sudo contratar')" class="px-2.5 py-1 rounded bg-cyber-card border border-cyber-emerald text-cyber-emerald hover:bg-cyber-emerald hover:text-black transition-all">sudo contratar</button>
+                    <button type="button" onclick="runCommand('sudo contratar')" class="px-2.5 py-1 rounded bg-cyber-card border border-cyber-emerald text-cyber-emerald hover:bg-cyber-emerald hover:text-cyber-on transition-all">sudo contratar</button>
                 </div>
             </div>
         </section>
@@ -325,8 +334,8 @@
                 </div>
 
                 <!-- 4. Herramientas y desarrollo -->
-                <div class="glass-panel p-6 rounded-xl border border-yellow-500/30 space-y-4">
-                    <div class="flex items-center space-x-3 text-yellow-400">
+                <div class="glass-panel p-6 rounded-xl border border-cyber-yellow/30 space-y-4">
+                    <div class="flex items-center space-x-3 text-cyber-yellow">
                         <i class="fa-solid fa-screwdriver-wrench text-2xl"></i>
                         <h3 class="font-orbitron font-bold text-lg">Herramientas</h3>
                     </div>
@@ -338,30 +347,30 @@
                         <div>
                             <div class="flex justify-between text-xs mb-1">
                                 <span>Git y GitHub</span>
-                                <span class="text-yellow-400">75%</span>
+                                <span class="text-cyber-yellow">75%</span>
                             </div>
                             <div class="w-full bg-cyber-card h-2 rounded-full overflow-hidden border border-cyber-border">
-                                <div class="bg-gradient-to-r from-yellow-500 to-cyber-cyan h-full rounded-full" style="width: 75%"></div>
+                                <div class="bg-gradient-to-r from-cyber-yellow to-cyber-cyan h-full rounded-full" style="width: 75%"></div>
                             </div>
                         </div>
 
                         <div>
                             <div class="flex justify-between text-xs mb-1">
                                 <span>Scrum y metodologías ágiles</span>
-                                <span class="text-yellow-400">70%</span>
+                                <span class="text-cyber-yellow">70%</span>
                             </div>
                             <div class="w-full bg-cyber-card h-2 rounded-full overflow-hidden border border-cyber-border">
-                                <div class="bg-gradient-to-r from-yellow-500 to-cyber-cyan h-full rounded-full" style="width: 70%"></div>
+                                <div class="bg-gradient-to-r from-cyber-yellow to-cyber-cyan h-full rounded-full" style="width: 70%"></div>
                             </div>
                         </div>
 
                         <div>
                             <div class="flex justify-between text-xs mb-1">
                                 <span>APIs REST</span>
-                                <span class="text-yellow-400">60%</span>
+                                <span class="text-cyber-yellow">60%</span>
                             </div>
                             <div class="w-full bg-cyber-card h-2 rounded-full overflow-hidden border border-cyber-border">
-                                <div class="bg-gradient-to-r from-yellow-500 to-cyber-cyan h-full rounded-full" style="width: 60%"></div>
+                                <div class="bg-gradient-to-r from-cyber-yellow to-cyber-cyan h-full rounded-full" style="width: 60%"></div>
                             </div>
                         </div>
                     </div>
@@ -383,7 +392,7 @@
                     <!-- Cambridge B2 First -->
                     <div class="glass-panel p-6 rounded-xl border border-cyber-purple/30 space-y-4">
                         <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-3 text-purple-400">
+                            <div class="flex items-center gap-3 text-cyber-violet">
                                 <i class="fa-solid fa-language text-2xl"></i>
                                 <span class="font-orbitron font-bold text-lg">B2 FIRST</span>
                             </div>
@@ -399,7 +408,7 @@
                         </p>
 
                         <div class="pt-2 space-y-2">
-                            <span class="text-xs text-purple-400 font-bold">COMPETENCIAS</span>
+                            <span class="text-xs text-cyber-violet font-bold">COMPETENCIAS</span>
                             <div class="flex flex-wrap gap-2">
                                 <span class="text-xs px-3 py-1 rounded-full bg-cyber-card border border-cyber-purple/30">Inglés Técnico</span>
                                 <span class="text-xs px-3 py-1 rounded-full bg-cyber-card border border-cyber-purple/30">Comunicación</span>
@@ -487,12 +496,12 @@
                                 APLICACIÓN ANDROID
                             </span>
                             <div class="flex space-x-2 text-cyber-dim">
-                                <i class="fa-brands fa-android text-xl text-green-400"></i>
+                                <i class="fa-brands fa-android text-xl text-cyber-green"></i>
                                 <i class="fa-solid fa-database text-xl text-emerald-400"></i>
                             </div>
                         </div>
 
-                        <h3 class="font-orbitron text-xl font-bold text-white group-hover:text-cyber-cyan transition-colors">
+                        <h3 class="font-orbitron text-xl font-bold text-cyber-fg group-hover:text-cyber-cyan transition-colors">
                             CalcUp
                         </h3>
 
@@ -503,10 +512,10 @@
                         </p>
 
                         <div class="flex flex-wrap gap-2 pt-2">
-                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-purple-400">Kotlin</span>
+                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-violet">Kotlin</span>
                             <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-emerald">Supabase</span>
                             <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-cyan">PostgreSQL</span>
-                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-yellow-400">XML</span>
+                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-yellow">XML</span>
                         </div>
                     </div>
 
@@ -515,7 +524,7 @@
                             <i class="fa-solid fa-circle text-[8px]"></i> Proyecto personal
                         </span>
                         <a href="https://github.com/istoo11/CalcUp" target="_blank" rel="noopener noreferrer"
-                        class="px-3 py-1.5 bg-cyber-cyan/20 border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-black rounded font-orbitron transition-all">
+                        class="px-3 py-1.5 bg-cyber-cyan/20 border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-on rounded font-orbitron transition-all">
                             GITHUB <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
                         </a>
                     </div>
@@ -529,12 +538,12 @@
                                 BASES DE DATOS E IA
                             </span>
                             <div class="flex space-x-2 text-cyber-dim">
-                                <i class="fa-brands fa-python text-xl text-yellow-400"></i>
+                                <i class="fa-brands fa-python text-xl text-cyber-yellow"></i>
                                 <i class="fa-solid fa-brain text-xl text-cyber-emerald"></i>
                             </div>
                         </div>
 
-                        <h3 class="font-orbitron text-xl font-bold text-white group-hover:text-cyber-emerald transition-colors">
+                        <h3 class="font-orbitron text-xl font-bold text-cyber-fg group-hover:text-cyber-emerald transition-colors">
                             Proyecto DP-800 - Búsqueda Semántica
                         </h3>
 
@@ -545,11 +554,11 @@
                         </p>
 
                         <div class="flex flex-wrap gap-2 pt-2">
-                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-yellow-400">Python</span>
+                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-yellow">Python</span>
                             <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-cyan">FastAPI</span>
                             <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-emerald">SQL Server</span>
-                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-purple-400">Embeddings</span>
-                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-blue-400">Ollama</span>
+                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-violet">Embeddings</span>
+                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-blue">Ollama</span>
                             <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-cyan">Azure</span>
                         </div>
                     </div>
@@ -559,7 +568,7 @@
                             <i class="fa-solid fa-circle text-[8px]"></i> Proyecto personal
                         </span>
                         <a href="https://github.com/istoo11/Proyecto_DP-800" target="_blank" rel="noopener noreferrer"
-                        class="px-3 py-1.5 bg-cyber-emerald/20 border border-cyber-emerald text-cyber-emerald hover:bg-cyber-emerald hover:text-black rounded font-orbitron transition-all">
+                        class="px-3 py-1.5 bg-cyber-emerald/20 border border-cyber-emerald text-cyber-emerald hover:bg-cyber-emerald hover:text-cyber-on rounded font-orbitron transition-all">
                             GITHUB <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
                         </a>
                     </div>
@@ -569,16 +578,16 @@
                 <div class="glass-panel rounded-xl border border-cyber-purple/40 overflow-hidden flex flex-col justify-between group shadow-neon-cyan lg:col-span-2">
                     <div class="p-6 space-y-4">
                         <div class="flex justify-between items-start">
-                            <span class="px-2.5 py-1 text-xs rounded bg-cyber-purple/10 text-purple-400 border border-cyber-purple/30 font-orbitron">
+                            <span class="px-2.5 py-1 text-xs rounded bg-cyber-purple/10 text-cyber-violet border border-cyber-purple/30 font-orbitron">
                                 DATA ENGINEERING &amp; LAKEHOUSE
                             </span>
                             <div class="flex space-x-2 text-cyber-dim">
-                                <i class="fa-solid fa-layer-group text-xl text-purple-400"></i>
+                                <i class="fa-solid fa-layer-group text-xl text-cyber-violet"></i>
                                 <i class="fa-solid fa-chart-pie text-xl text-cyber-cyan"></i>
                             </div>
                         </div>
 
-                        <h3 class="font-orbitron text-xl font-bold text-white group-hover:text-purple-400 transition-colors">
+                        <h3 class="font-orbitron text-xl font-bold text-cyber-fg group-hover:text-cyber-violet transition-colors">
                             Proyecto DP-750 - Spotify Listening Lakehouse
                         </h3>
 
@@ -591,10 +600,10 @@
 
                         <div class="flex flex-wrap gap-2 pt-2">
                             <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-emerald">Azure Databricks</span>
-                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-yellow-400">PySpark</span>
+                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-yellow">PySpark</span>
                             <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-cyan">Delta Lake</span>
-                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-purple-400">Lakeflow Pipelines</span>
-                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-blue-400">Asset Bundles</span>
+                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-violet">Lakeflow Pipelines</span>
+                            <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-blue">Asset Bundles</span>
                             <span class="px-2 py-0.5 text-[10px] bg-cyber-card border border-cyber-border rounded text-cyber-emerald">Medallion Architecture</span>
                         </div>
                     </div>
@@ -605,11 +614,11 @@
                         </span>
                         <div class="flex flex-wrap gap-2">
                             <a href="https://istoo11.github.io/Proyecto_DP-750/" target="_blank" rel="noopener noreferrer"
-                            class="px-3 py-1.5 bg-cyber-cyan/20 border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-black rounded font-orbitron transition-all">
+                            class="px-3 py-1.5 bg-cyber-cyan/20 border border-cyber-cyan text-cyber-cyan hover:bg-cyber-cyan hover:text-cyber-on rounded font-orbitron transition-all">
                                 VER DEMO <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
                             </a>
                             <a href="https://github.com/istoo11/Proyecto_DP-750" target="_blank" rel="noopener noreferrer"
-                            class="px-3 py-1.5 bg-cyber-purple/20 border border-cyber-purple text-purple-400 hover:bg-cyber-purple hover:text-white rounded font-orbitron transition-all">
+                            class="px-3 py-1.5 bg-cyber-purple/20 border border-cyber-purple text-cyber-violet hover:bg-cyber-purple hover:text-cyber-on rounded font-orbitron transition-all">
                                 GITHUB <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
                             </a>
                         </div>
@@ -649,7 +658,7 @@
                             </span>
                         </div>
 
-                        <h3 class="font-orbitron text-lg font-bold text-white">
+                        <h3 class="font-orbitron text-lg font-bold text-cyber-fg">
                             Máster en Inteligencia Artificial y Big Data
                         </h3>
 
@@ -681,7 +690,7 @@
                             </span>
                         </div>
 
-                        <h3 class="font-orbitron text-lg font-bold text-white">
+                        <h3 class="font-orbitron text-lg font-bold text-cyber-fg">
                             Prácticas de Desarrollo de Software
                         </h3>
 
@@ -708,12 +717,12 @@
                     <div class="glass-panel p-6 rounded-xl border border-cyber-purple/30 space-y-3">
                         <div class="flex flex-wrap justify-between items-center text-xs text-cyber-dim">
                             <span class="text-cyber-purple font-orbitron font-bold">IES EUROPA // RIVAS-VACIAMADRID</span>
-                            <span class="px-2 py-0.5 rounded bg-cyber-purple/10 text-purple-400 border border-cyber-purple/30">
+                            <span class="px-2 py-0.5 rounded bg-cyber-purple/10 text-cyber-violet border border-cyber-purple/30">
                                 FINALIZADO
                             </span>
                         </div>
 
-                        <h3 class="font-orbitron text-lg font-bold text-white">
+                        <h3 class="font-orbitron text-lg font-bold text-cyber-fg">
                             Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM)
                         </h3>
 
@@ -728,24 +737,24 @@
 
                 <!-- Timeline Item 4: Bastia -->
                 <div class="relative group">
-                    <div class="absolute -left-[31px] md:-left-[47px] top-1 w-4 h-4 rounded-full bg-cyber-bg border-2 border-yellow-400 group-hover:bg-yellow-400 transition-colors"></div>
+                    <div class="absolute -left-[31px] md:-left-[47px] top-1 w-4 h-4 rounded-full bg-cyber-bg border-2 border-cyber-yellow group-hover:bg-cyber-yellow transition-colors"></div>
 
                     <div class="mb-2 flex items-center gap-3">
-                        <span class="font-orbitron text-xs font-bold tracking-widest text-yellow-400">
+                        <span class="font-orbitron text-xs font-bold tracking-widest text-cyber-yellow">
                             MAY 2025 - JUN 2025
                         </span>
-                        <div class="h-px flex-1 bg-yellow-500/20"></div>
+                        <div class="h-px flex-1 bg-cyber-yellow/20"></div>
                     </div>
 
-                    <div class="glass-panel p-6 rounded-xl border border-yellow-500/30 space-y-3">
+                    <div class="glass-panel p-6 rounded-xl border border-cyber-yellow/30 space-y-3">
                         <div class="flex flex-wrap justify-between items-center text-xs text-cyber-dim">
-                            <span class="text-yellow-400 font-orbitron font-bold">BASTIA // DESARROLLO WEB</span>
-                            <span class="px-2 py-0.5 rounded bg-yellow-500/10 text-yellow-400 border border-yellow-500/30">
+                            <span class="text-cyber-yellow font-orbitron font-bold">BASTIA // DESARROLLO WEB</span>
+                            <span class="px-2 py-0.5 rounded bg-cyber-yellow/10 text-cyber-yellow border border-cyber-yellow/30">
                                 1 MES
                             </span>
                         </div>
 
-                        <h3 class="font-orbitron text-lg font-bold text-white">
+                        <h3 class="font-orbitron text-lg font-bold text-cyber-fg">
                             Desarrollo Web para Inmobiliaria
                         </h3>
 
@@ -760,7 +769,7 @@
                             <a href="https://bastiainmobiliaria.com/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="inline-flex items-center gap-2 px-4 py-2 bg-yellow-500/20 border border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black rounded font-orbitron text-xs transition-all">
+                            class="inline-flex items-center gap-2 px-4 py-2 bg-cyber-yellow/20 border border-cyber-yellow text-cyber-yellow hover:bg-cyber-yellow hover:text-cyber-on rounded font-orbitron text-xs transition-all">
                                 VISITAR WEB
                                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
                             </a>
@@ -787,7 +796,7 @@
                             </span>
                         </div>
 
-                        <h3 class="font-orbitron text-lg font-bold text-white">
+                        <h3 class="font-orbitron text-lg font-bold text-cyber-fg">
                             Bachillerato
                         </h3>
 
@@ -820,7 +829,7 @@
                         </div>
                         <div>
                             <span class="text-xs text-cyber-dim">CONTACTO DIRECTO (EMAIL)</span>
-                            <p class="font-orbitron text-white text-sm">
+                            <p class="font-orbitron text-cyber-fg text-sm">
                                 <a href="mailto:Romansami40@gmail.com"
                                 class="hover:text-cyber-cyan transition-colors cursor-pointer">
                                     Romansami40@gmail.com
@@ -848,12 +857,12 @@
                         <a href="https://es.linkedin.com/in/samuel-roman-carrasco-656a29238"
                         target="_blank" rel="noopener noreferrer"
                         class="flex items-center space-x-4 w-full group">
-                            <div class="w-12 h-12 rounded-lg bg-cyber-purple/10 border border-cyber-purple/40 flex items-center justify-center text-purple-400 text-xl group-hover:bg-cyber-purple/20 transition-colors">
+                            <div class="w-12 h-12 rounded-lg bg-cyber-purple/10 border border-cyber-purple/40 flex items-center justify-center text-cyber-violet text-xl group-hover:bg-cyber-purple/20 transition-colors">
                                 <i class="fa-brands fa-linkedin"></i>
                             </div>
                             <div>
                                 <span class="text-xs text-cyber-dim">RED PROFESIONAL (LINKEDIN)</span>
-                                <p class="font-orbitron text-purple-400 text-sm group-hover:underline">
+                                <p class="font-orbitron text-cyber-violet text-sm group-hover:underline">
                                     linkedin.com/in/samuel-roman-carrasco-656a29238
                                 </p>
                             </div>
@@ -870,7 +879,7 @@
                                 id="contact-name"
                                 type="text"
                                 required
-                                class="w-full bg-cyber-card border border-cyber-border rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyber-cyan transition-colors"
+                                class="w-full bg-cyber-card border border-cyber-border rounded px-4 py-2.5 text-sm text-cyber-fg focus:outline-none focus:border-cyber-cyan transition-colors"
                                 placeholder="Samuel Roman">
                         </div>
                         <div>
@@ -879,7 +888,7 @@
                                 id="contact-email"
                                 type="email"
                                 required
-                                class="w-full bg-cyber-card border border-cyber-border rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyber-cyan transition-colors"
+                                class="w-full bg-cyber-card border border-cyber-border rounded px-4 py-2.5 text-sm text-cyber-fg focus:outline-none focus:border-cyber-cyan transition-colors"
                                 placeholder="Prueba@prueba.com">
                         </div>
                         <div>
@@ -888,12 +897,12 @@
                                 id="contact-message"
                                 rows="4"
                                 required
-                                class="w-full bg-cyber-card border border-cyber-border rounded px-4 py-2.5 text-sm text-white focus:outline-none focus:border-cyber-cyan transition-colors"
+                                class="w-full bg-cyber-card border border-cyber-border rounded px-4 py-2.5 text-sm text-cyber-fg focus:outline-none focus:border-cyber-cyan transition-colors"
                                 placeholder="Escribe aquí tu consulta o comparte una oportunidad laboral..."></textarea>
                         </div>
                         <button
                             type="submit"
-                            class="w-full py-3 bg-cyber-cyan text-black font-orbitron font-bold rounded hover:bg-cyber-emerald transition-all shadow-neon-cyan flex items-center justify-center gap-2">
+                            class="w-full py-3 bg-cyber-cyan text-cyber-on font-orbitron font-bold rounded hover:bg-cyber-emerald transition-all shadow-neon-cyan flex items-center justify-center gap-2">
                             <i class="fa-solid fa-paper-plane"></i>
                             ENVIAR MESSAGE
                         </button>

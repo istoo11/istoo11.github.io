@@ -26,10 +26,9 @@ const systemResponses = {
                 - <strong class="text-cyber-emerald">skills</strong>: Tecnologías y habilidades técnicas<br>
                 - <strong class="text-cyber-emerald">proyectos</strong>: Proyectos personales y repositorios GitHub<br>
                 - <strong class="text-cyber-emerald">educacion</strong>: Formación académica y certificaciones<br>
-                - <strong class="text-cyber-emerald">experiencia</strong>: Experiencia profesional<br>
                 - <strong class="text-cyber-emerald">contacto</strong>: Enlaces para contactar conmigo<br>
                 - <strong class="text-cyber-emerald">sudo contratar</strong>: ¿Buscas desarrollador? ¡Hablemos!<br>
-                - <strong class="text-cyber-emerald">clear</strong>: Limpiar la terminal`,
+                - <strong class="text-cyber-emerald">cls</strong>: Limpiar la terminal`,
 
     'sobre': `<span class="text-cyber-cyan">SAMUEL // Estudiante del master de AI & Big Data Engineer en Tajamar Tech</span><br>
               Apasionado por el desarrollo de software, la ingeniería de datos y la inteligencia artificial, con especial interés en el desarrollo backend, las bases de datos y la creación de soluciones tecnológicas eficientes y escalables.`,
@@ -43,18 +42,19 @@ const systemResponses = {
                 [Metodologías]: Scrum, Programación Modular, Patrones de Diseño, Trabajo en Equipo`,
 
     'proyectos': `<span class="text-cyber-cyan">PROYECTOS DESTACADOS:</span><br>
-                1. <strong class="text-emerald-400">CalcUp</strong> - Aplicación Android desarrollada con Kotlin y Supabase, con gestión de usuarios, ejercicios y clasificación de puntuaciones.<br>
-                2. <strong class="text-emerald-400">Proyecto DP-800</strong> - Aplicación web con Python, FastAPI y SQL Server, centrada en la búsqueda semántica mediante embeddings.`,
+                1. <strong class="text-cyber-mint">CalcUp</strong> - Aplicación Android desarrollada con Kotlin y Supabase, con gestión de usuarios, ejercicios y clasificación de puntuaciones.<br>
+                2. <strong class="text-cyber-mint">Proyecto DP-800</strong> - Aplicación web con Python, FastAPI y SQL Server, centrada en la búsqueda semántica mediante embeddings.<br>
+                3. <strong class="text-cyber-mint">Proyecto DP-750</strong> - Lakehouse de extremo a extremo en Databricks con PySpark y arquitectura Medallion para capturar y analizar mi historial real de Spotify.`,
 
     'educacion': `<span class="text-cyber-cyan">FORMACIÓN ACADÉMICA:</span><br>
-                - <strong class="text-emerald-400">Máster en IA & Big Data</strong> - Tajamar Tech (Madrid)<br>
-                - <strong class="text-emerald-400">Técnico Superior DAM</strong> - IES Europa (Rivas-Vaciamadrid)<br>
-                - <strong class="text-emerald-400">Bachillerato</strong> - IES Europa (Rivas-Vaciamadrid)`,
+                - <strong class="text-cyber-mint">Máster en IA & Big Data</strong> - Tajamar Tech (Madrid)<br>
+                - <strong class="text-cyber-mint">Técnico Superior DAM</strong> - IES Europa (Rivas-Vaciamadrid)<br>
+                - <strong class="text-cyber-mint">Bachillerato</strong> - IES Europa (Rivas-Vaciamadrid)`,
 
     'contacto': `<span class="text-cyber-cyan">MÉTODOS DE CONTACTO:</span><br>
-                - Email: <a href="mailto:Romansami40@gmail.com" class="text-emerald-400 hover:underline">Romansami40@gmail.com</a><br>
-                - GitHub: <a href="https://github.com/istoo11" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">github.com/istoo11</a><br>
-                - LinkedIn: <a href="https://es.linkedin.com/in/samuel-roman-carrasco-656a29238" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">LinkedIn Samuel Roman</a>`,
+                - Email: <a href="mailto:Romansami40@gmail.com" class="text-cyber-mint hover:underline">Romansami40@gmail.com</a><br>
+                - GitHub: <a href="https://github.com/istoo11" target="_blank" rel="noopener noreferrer" class="text-cyber-mint hover:underline">github.com/istoo11</a><br>
+                - LinkedIn: <a href="https://es.linkedin.com/in/samuel-roman-carrasco-656a29238" target="_blank" rel="noopener noreferrer" class="text-cyber-mint hover:underline">LinkedIn Samuel Roman</a>`,
 
     'sudo contratar': `<span class="text-cyber-emerald font-bold">&gt;&gt; PROTOCOLO DE CONTRATACIÓN ACTIVADO.</span><br>
                     Samuel está abierto a nuevas oportunidades profesionales en desarrollo de software, backend, bases de datos e ingeniería de datos. Si buscas un perfil con ganas de aprender, crecer y aportar a un equipo tecnológico, puedes contactar con él a través de su correo electrónico o LinkedIn.`,
@@ -84,16 +84,16 @@ function handleCommand(e) {
     printToTerminal(cmd, true);
     terminalInput.value = '';
 
-    if (cmd === 'clear') {
+    if (cmd === 'cls') {
         terminalOutput.innerHTML = '';
-        printToTerminal('<span class="text-cyber-dim">Terminal buffer cleared. Type <span class="text-cyber-cyan">help</span> for commands.</span>');
+        printToTerminal('<span class="text-cyber-dim">Terminal buffer cleared. Type <span class="text-cyber-cyan">ayuda</span> for commands.</span>');
         return;
     }
 
     if (systemResponses[cmd]) {
         printToTerminal(systemResponses[cmd]);
     } else {
-        printToTerminal(`<span class="text-red-400">Command not recognized: "${cmd}". Type <span class="text-cyber-cyan">help</span> for valid commands.</span>`);
+        printToTerminal(`<span class="text-cyber-red">Command not recognized: "${cmd}". Type <span class="text-cyber-cyan">ayuda</span> for valid commands.</span>`);
     }
 }
 
